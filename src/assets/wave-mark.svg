@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 46">
+  <style>
+    .water{fill:#173956}.light{fill:#377ba0}.rim{stroke:#163855}
+    @media(prefers-color-scheme:dark){.water{fill:#477fa1}.light{fill:#90c6d6}.rim{stroke:#15334e}circle{fill:#f16b4d}}
+  </style>
+  <circle cx="61.5" cy="11.5" r="8.3" fill="#cc4430"/>
+  <path class="water" d="M1 38C8 32 12 12 26 8C40 4 51 14 45 23C43 25 40 24 39 21C35 13 25 22 31 30C39 41 58 29 71 35C57 40 55 45 36 43C22 42 14 37 1 38Z"/>
+  <path class="light" d="M3 37Q17 13 30 12Q17 18 14 33Q22 14 34 14Q17 21 24 38Q16 33 3 37ZM36 18Q22 28 45 37Q31 37 27 28Q25 19 36 18Z"/>
+  <path class="rim" stroke-width="1.65" stroke-linejoin="round" fill="#fff8e8" d="M2 37Q10 27 14 17Q16 11 20 10Q22 5 28 6Q31 1 36 5Q42 3 44 8Q50 8 49 14Q54 19 48 22Q49 29 42 28Q45 26 44 22Q44 15 35 13Q20 9 2 37Z"/>
+  <path class="water" d="M6 40Q17 36 32 40T69 40Q50 48 31 44Q16 40 6 40Z"/>
+  <path fill="#fff7e5" d="M25 37Q42 40 52 35T70 34Q61 34 56 37T25 37Z"/>
+  <path fill="#377ba0" d="M14 8a2 2 0 1 0 0-.1M23 2a1.6 1.6 0 1 0 0-.1M54 25a2 2 0 1 0 0-.1"/>
+</svg>

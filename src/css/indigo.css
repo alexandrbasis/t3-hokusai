@@ -1,0 +1,107 @@
+/* The headline belongs exclusively to T3's empty draft. Let T3 measure the
+   inline version with the same type as the visible project heading. */
+@media(forced-colors:none){
+ [data-chat-composer-stack]:has(>div.bottom-full>div>div h1){
+  &>div:first-child>div>div{
+   position:relative;isolation:isolate;
+   color:var(--hw-ink);text-shadow:0 0 10px var(--hw-paper);
+   &::before{
+    content:"";position:absolute;inset:-63% -3% -30%;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse closest-side,var(--hw-paper) 15%,color-mix(in srgb,var(--hw-paper) 75%,transparent) 52%,transparent)
+   }
+   & h1,& [data-inline]>[aria-hidden]>div{
+    color:inherit;font-family:"Iowan Old Style",Palatino,Georgia,serif;
+    font-weight:500;font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.15;letter-spacing:-.025em
+   }
+   & button{color:inherit!important;text-shadow:inherit}
+   & p{color:inherit}
+   & p:has([data-draft-project-trigger]){
+    gap:.9rem;
+    &::before,&::after{
+     content:"";width:3.8rem;height:2px;background:currentColor;opacity:.66;
+     clip-path:polygon(0 55%,100% 5%,96% 78%,79% 68%,72% 98%,48% 65%)
+    }
+    &::after{scale:-1 1}
+    & button::before{
+     content:"";width:1.26rem;aspect-ratio:1;flex:none;margin-right:.26rem;color-scheme:var(--hw-scheme);
+     background:var(--hw-stamps) 66.667% 0/400% 400% no-repeat
+    }
+    & button::after{
+     content:"";width:.43rem;height:.43rem;border:solid currentColor;border-width:0 1.3px 1.3px 0;
+     rotate:45deg;margin:-.15rem .15rem 0 .35rem
+    }
+   }
+  }
+  [data-slot=composer-shell]{
+   --hw-deep:#102841f5;
+   @media(prefers-reduced-transparency:reduce){--hw-deep:#102841}
+   &::before,[data-slot=composer-host]::before,[data-slot=composer-host]::after{display:none}
+   & [data-slot=composer-host]{box-shadow:none!important;counter-reset:hw-pics}
+   /* Restrict the light foreground to the editor and the context strip.
+      Banners, dialogs and stashed drafts keep their own palette. */
+   & [data-chat-composer-main-surface],& [data-slot=composer-context-strip]{
+    --contrast-foreground:#fff4de;--contrast-placeholder:#dee8ed;
+    --contrast-muted-foreground:#c6dce6;--contrast-icon-muted:#ccdee6;
+    --contrast-ring:#ffbd82;--contrast-accent:#37607c;--contrast-accent-foreground:#fff6df;
+    color:var(--contrast-foreground);backdrop-filter:blur(10px)!important;
+    background-blend-mode:soft-light,normal!important
+   }
+   & [data-chat-composer-main-surface]{
+    isolation:isolate;
+    background:var(--hw-grain) 0 0/166px 166px,linear-gradient(160deg,#1d405bd9,transparent 83%),var(--hw-deep)!important;
+    box-shadow:0 10px 24px #071c3536,inset 0 1px #ffeac975;
+    &::before{
+     content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;border-radius:inherit;
+     background:var(--hw-lines) bottom right/24rem auto repeat-x;filter:brightness(3);
+     mask-image:linear-gradient(0deg,#0009,transparent 70%)
+    }
+    &::after{display:none}
+    &:focus-within{box-shadow:0 10px 24px #071c3540,inset 0 2px #efc69c}
+   }
+   &[data-context-row] [data-chat-composer-main-surface]{
+    border-radius:1rem 1rem 0 0;box-shadow:inset 0 1px #ffeac975;
+    &:focus-within{box-shadow:inset 0 2px #efc69c}
+   }
+   & [data-slot=composer-context-strip]{
+    color:#c6dce6!important;background:var(--hw-grain) 0 0/166px 166px,var(--hw-deep)!important;
+    padding-block:.38rem;border-radius:0 0 1rem 1rem;box-shadow:0 10px 22px #071c3538;
+    &::before{content:"";position:absolute;inset:0 1rem auto;height:1px;background:#88afbf66}
+   }
+   & button[type=submit]:has(>svg[viewBox="0 0 14 14"]){
+    background-color:#cb4b34;box-shadow:0 0 0 1px #fec49088,0 2px 5px #081d3980;
+    &:enabled:hover{background-color:#e5593d}
+    &:disabled{background-color:#9f5146}
+   }
+   & [data-prompt-stash-badge]{
+    color:var(--hw-ink);
+    & svg{color:var(--hw-sun);fill:currentColor}
+    & [data-slot=composer-banner-actions]>span{
+     color:#fff6df;background:#af3d2c;border-radius:2rem;min-width:1.2rem;padding-inline:.25rem
+    }
+   }
+   /* Hints reflect the Mac's configured T3 commands. The stash and attachment
+      data themselves live in T3. Keep the caption out of the tab order. */
+   &:has([data-chat-composer-expanded-image]){
+    --hw-mid:"Images  " counter(hw-pics);
+    & [data-chat-composer-expanded-image]{counter-increment:hw-pics}
+   }
+   @media(min-height:38rem) and (hover:hover){
+    @container composer-surface (min-width:27rem){
+     &::after{
+      content:"⌘K  Commands    ·    ⇧⌘M  Model    ·    ⌘U  Usage";
+      position:absolute;top:calc(100% + .8rem);left:50%;translate:-50%;
+      padding:.32rem .94rem;border-radius:2rem;white-space:pre;
+      font-size:.76rem;line-height:1.55;font-weight:500;letter-spacing:.01em;
+      color:#f7eedb;background:#102841dc;backdrop-filter:blur(9px);
+      pointer-events:none;user-select:none
+     }
+     &:has([data-prompt-stash-badge])::after{content:"⌘S  Stash    ·    ⇧⌘M  Model    ·    ⌘U  Usage"}
+     &:has(button[type=submit]:enabled>svg[viewBox="0 0 14 14"])::after{
+      content:"⌘S  Stash draft    ·    " var(--hw-mid,"⇧⌘E  Effort") "    ·    ⌥⌘↵  Start in background"
+     }
+     &:has([data-chat-composer-dictation-level],[data-composer-banner-surface=detached])::after{content:none}
+    }
+   }
+  }
+ }
+}

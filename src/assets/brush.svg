@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" fill="#214f70">
+ <style>
+ @media(prefers-color-scheme:dark){svg{fill:#a4c8db}}
+ @media(orientation:landscape){g{transform:rotate(90deg);transform-origin:center}}
+ </style>
+ <g>
+  <path opacity=".73" d="M59 0Q28 2 22 9L20 56Q16 89 35 99L39 88L48 100Q67 91 66 76L76 12L68 14L72 5L56 11Z"/>
+  <path opacity=".4" d="M89 4L75 81L82 20ZM12 26L8 73L16 82Z"/>
+ </g>
+</svg>

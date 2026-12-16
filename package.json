@@ -1,0 +1,17 @@
+{
+  "name": "t3-hokusai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hokusai Wave and four seasonal themes for T3 Code",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node src/build.ts",
+    "test": "node src/build.ts --check"
+  },
+  "devDependencies": {
+    "svgo": "4.1.0"
+  }
+}

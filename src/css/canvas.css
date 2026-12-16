@@ -1,0 +1,70 @@
+:root{--hw-paper:#f1e8d4;--hw-card:#f7f1e2;--hw-ink:#18263a;--hw-blue:#2d5f8a;--hw-muted:#36465a;--hw-shadow:#132a4424}
+:root.dark{--hw-paper:#15202e;--hw-card:#1a2636;--hw-ink:#ede5d3;--hw-blue:#92b7d7;--hw-muted:#cac2b1;--hw-shadow:#040d1b55}
+@keyframes hw-sail{0%,100%{transform:translateX(0)}20%{transform:translateX(6%)}70%{transform:translateX(-9%)}}
+@keyframes hw-storm{0%,100%{opacity:0}7%,82%{opacity:1}}
+@keyframes hw-flight{from{background-position:-48% 9%}to{background-position:148% 1%}}
+/* An SVG background has its own animation clock. Only attach animated
+   resources to the working chat, including during the cranes' flight. */
+@media(prefers-reduced-motion:no-preference){
+ HW_RUNNING{
+  --hw-rock:hw-bob;--hw-level:width .55s ease-out;--hw-focus:box-shadow .2s ease;--hw-lift:transform .2s;
+  & > HW_AREA{
+   background-image:HW_SEA!important;
+   &::before,&::after{
+    content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+   }
+   &::before{
+    z-index:-2;background-image:HW_BOAT;background-size:100% 100%;
+    animation:hw-sail 92s linear infinite;
+   }
+   &::after{
+    z-index:-1;background-image:HW_CRANES;background-size:30% auto;
+    animation:hw-flight 18s ease-in-out both;
+   }
+  }
+  &:has([data-slot=alert][data-variant=error]) > HW_AREA::after,
+  & > HW_AREA:has([data-v2-item-type=error])::after{
+   background-image:HW_STORM;background-size:100% 100%;background-position:center;
+   animation:hw-storm 25s ease both;
+  }
+ }
+}
+HW_AREA{
+ isolation:isolate;position:relative;
+ background-image:HW_STILL!important;
+ background-repeat:no-repeat!important;background-size:100% 100%!important;
+ background-position:center!important;color-scheme:light;
+ :root.dark &{color-scheme:dark}
+ /* One pane behind the timeline, without changing virtual row measurements. */
+ & > [data-assistant-citation-viewport]::before{
+  content:"";position:absolute;pointer-events:none;inset-block:0;
+  inset-inline:var(--chat-lane-inset-start,0px) var(--chat-lane-inset-end,0px);
+  margin-inline:auto;max-width:calc(var(--chat-content-max-width,46rem) + 5.5rem);
+  mask-image:linear-gradient(to right,transparent,#000 min(2.1rem,4%),#000 calc(100% - min(2.1rem,4%)),transparent);
+  background:color-mix(in srgb,var(--hw-paper) 92%,transparent);
+  backdrop-filter:blur(12px);
+ }
+ @media(max-width:639px){
+  & > [data-assistant-citation-viewport]::before{mask-image:none}
+ }
+ & .messages-timeline-scroll{
+  position:relative;background:transparent!important;--muted-foreground:var(--hw-muted);color:var(--hw-ink);
+ }
+ & [data-user-message-bubble]{
+  background:color-mix(in srgb,var(--hw-card) 98%,transparent)!important;
+  color:var(--hw-ink)!important;box-shadow:0 1px 5px var(--hw-shadow),inset 0 0 0 1px color-mix(in srgb,var(--hw-blue) 18%,transparent);
+ }
+ & .chat-markdown-codeblock{
+  background-color:var(--hw-card);box-shadow:0 1px 6px var(--hw-shadow)
+ }
+}
+[data-slot="composer-shell"]{
+ --chat-composer-glass-surface:var(--hw-card)!important;
+}
+[data-slot="composer-context-strip"]{
+ background:color-mix(in srgb,var(--hw-paper) 96%,transparent)!important;
+ color:var(--hw-muted)!important;backdrop-filter:blur(8px)!important;
+ border-radius:0 0 14px 14px;
+}
+[data-thread-details-card]{--glass-opacity:96%;--glass-blur:12px;--glass-saturation:100%}
+[data-chat-header]{box-shadow:inset 0 -1px color-mix(in srgb,var(--hw-ink) 12%,transparent)}

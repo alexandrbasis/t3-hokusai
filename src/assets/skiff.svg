@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 20">
+ <style>@media(prefers-color-scheme:dark){.spar{stroke:#ffe0ac}.keel{fill:#ecb067;stroke:#ffe2ab}}</style>
+ <g stroke="#172f48" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+  <path class="spar" d="M11 16V1"/>
+  <path fill="#fff3d6" d="M11 2Q15 3 20 2Q22 8 20 13Q16 12 11 13Z"/>
+  <path fill="#eed7a8" d="M9 6Q7 10 3 13L9 12Z"/>
+  <path class="keel" fill="#b8743c" d="M1 14Q12 17 25 13L21 18Q12 20 5 18Z"/>
+ </g>
+ <circle cx="16" cy="7.5" r="2.85" fill="#cd402b"/>
+</svg>

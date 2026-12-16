@@ -1,0 +1,35 @@
+/* Only ProjectFavicon repeats its color utilities on both wrapper and glyph. */
+[data-project-folder] > :is(span[aria-hidden="true"],img:not([hidden])):first-child{
+ width:1.1rem!important;height:1.1rem!important;
+}
+@media(forced-colors:none){
+ :root{--hw-icons:HW_PROJECTS}
+ :is([data-project-folder]>span[aria-hidden=true]:first-child,
+ [data-chat-header] nav li:first-child span[aria-hidden=true]:has(~[data-slot=workspace-breadcrumb-text]),
+ span[aria-hidden=true].inline-flex.shrink-0[class*="dark:text-"]:has(>svg.lucide.size-full[class*="dark:text-"][class*="-600"][class*="-400"]),
+ [data-slot=project-monogram]:not(.size-12)){
+  position:relative;color-scheme:var(--hw-scheme);
+  &:has(>.lucide-message-square-dashed){--hw-xy:0 0;--hw-fg:0}
+  &:has(>.lucide-badge-dollar-sign){--hw-xy:50% 0;--hw-fg:0}
+  &:has(>.lucide-rocket){--hw-xy:100% 0;--hw-fg:0}
+  &:has(>.lucide-book-open-check){--hw-xy:0 50%;--hw-fg:0}
+  &:has(>.lucide-smartphone){--hw-xy:50% 50%;--hw-fg:0}
+  &:has(>.lucide-bot-message-square){--hw-xy:100% 50%;--hw-fg:0}
+  &:has(>.lucide-car){--hw-xy:0 100%;--hw-fg:0}
+  &:has(>.lucide-shopping-cart){--hw-xy:50% 100%;--hw-fg:0}
+  &::before{
+   content:"";position:absolute;inset:-11%;pointer-events:none;
+   background:var(--hw-icons) var(--hw-xy,100% 100%)/300% 300% no-repeat
+  }
+  &>svg{color:var(--hw-mark)!important;opacity:var(--hw-fg,1)!important;background:none!important}
+  &:not([data-slot=project-monogram])>svg{transform:scale(.8) translateY(-4%)}
+ }
+ [data-slot=project-monogram]:not(.size-12) svg{overflow:visible!important;border-radius:0!important}
+ [data-slot=project-monogram]:not(.size-12) svg text{
+  font:800 8.7px ui-serif,"Hiragino Mincho ProN",serif!important;
+ }
+ :is([data-project-folder],[data-chat-header] nav li:first-child) img[alt=""]:first-child:not([hidden]){
+  object-fit:contain;padding-bottom:.26em;border-radius:0;color-scheme:var(--hw-scheme);
+  background:var(--hw-icons) 100% 100%/300% 300% no-repeat;
+ }
+}

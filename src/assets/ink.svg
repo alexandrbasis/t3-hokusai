@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" preserveAspectRatio="none" fill="#153b59">
+ <style>
+ .r{fill:#c3412e}.b{fill:#337aa2}.w{fill:#fff6dd}.s{stroke:#153b59}
+ @media(prefers-color-scheme:dark){svg{fill:#c5deeb}.s{stroke:#c5deeb}.b{fill:#70adce}.r{fill:#ff886b}}
+ </style>
+ <!-- Brush magnifier. -->
+ <path fill-rule="evenodd" d="M13 2C28 1 28 24 13 24C-2 24-1 2 13 2ZM13 5C3 5 2 21 13 21C24 21 23 5 13 5Z"/>
+ <path d="M18 21l3-3 9 9q3 7-4 3Z"/>
+ <path class="b" d="M6 15q4 1 8-2-2 2 5 2-7 5-13 0"/>
+ <circle class="r" cx="15" cy="10" r="2.6"/>
+ <!-- Eight equally spaced teeth and a concentric sun. -->
+ <g transform="translate(48 16)" fill="none">
+  <circle class="s" r="12.25" stroke-width="5.5" pathLength="16" stroke-dasharray="1 1" stroke-dashoffset=".5"/>
+  <circle class="s" r="9.6" stroke-width="3.5"/>
+  <circle class="r" r="4.3"/>
+ </g>
+ <!-- Portfolio. -->
+ <g transform="translate(64)">
+  <path class="s w" stroke-linejoin="round" stroke-width="2.5" d="M3 26L2 7q0-2 3-2h7l4 4h11q3 0 2 4l-1 13Q17 28 3 26Z"/>
+  <path d="M3 12q11-2 26 0L4 14Z"/>
+  <path class="b" d="M4 20q4 1 11-3-3 4 3 4l8-1q-8 3-11 3L4 23Z"/>
+  <circle class="r" cx="22" cy="17" r="2.7"/>
+ </g>
+ <!-- Circular history arrow. -->
+ <g transform="translate(96)">
+  <path d="M3 14V3l4 4C16-4 34 6 30 20S5 34 3 18C13 36 32 24 26 12Q19 0 9 10l5 3Z"/>
+  <path d="M14 8h3v7l6 5-2 2-7-5Z"/><circle class="r" cx="16" cy="16" r="3"/>
+ </g>
+ <!-- Wake bell, sleeping moon, snooze dial and settle seal. -->
+ <g transform="translate(0 32)">
+  <path class="r" d="M13 6V2h6v4M12 25a4 4 0 0 0 8 0M2 13Q0 5 9 3ZM23 3Q32 5 30 13Z"/>
+  <path d="M2 24C10 17 3 6 16 5C29 6 22 17 30 24Z"/>
+  <path fill="#edb454" d="M8 21C12 18 7 8 16 8Q12 11 13 21Z"/>
+ </g>
+ <g transform="translate(32 32)">
+  <path d="M20 2A13 13 0 1 0 29 19Q11 22 20 2"/>
+  <path class="b" d="M1 24Q14 20 24 24L8 26M9 29L30 26Q27 30 9 29"/>
+  <path class="r" d="M25 4Q25 9 31 10Q26 10 25 16Q24 11 19 10Q24 9 25 4"/>
+ </g>
+ <g transform="translate(80 48)">
+  <circle class="s w" r="13" stroke-width="3.4"/>
+  <path fill="#153b59" d="M-2-10H2L1-1L9 4L7 7L-2 1Z"/>
+  <circle class="r" r="3"/>
+ </g>
+ <g transform="translate(96 32)">
+  <path class="r" d="M24 5C13-2-1 13 8 23Q20 34 29 14C31 29 12 36 4 25C-6 11 12-5 24 5"/>
+  <path d="M6 15L10 12L14 17Q25 5 31 5L14 24Z"/>
+ </g>
+ <!-- Pull request, issue, usage and update. -->
+ <g transform="translate(0 64)">
+  <path d="M4 8H8L7 30H5ZM11 8L20 1V6Q30 5 27 22H24Q26 9 20 10V15Z"/>
+  <circle class="r" cx="6" cy="6" r="4.6"/>
+  <circle class="w s" cx="25" cy="25" r="4" stroke-width="3.4"/>
+ </g>
+ <g transform="translate(48 80)">
+  <circle class="s" r="13" stroke-width="3" fill="none"/>
+  <circle class="r" r="5.7"/>
+  <path class="b" d="M-10 6Q-5 4 0 7Q5 9 10 5Q6 12-10 6"/>
+ </g>
+ <g transform="translate(64 64)">
+  <path d="M4 17L8 16L7 26H4ZM13 8L18 6L17 26H14ZM22 4L27 2L26 26H23Z"/>
+  <circle class="r" cx="6" cy="10" r="3.6"/>
+  <path class="b" d="M1 28L31 27Q24 31 1 28"/>
+ </g>
+ <g transform="translate(96 64)">
+  <path d="M2 16C2 3 17-3 26 6L30 2V13L19 12L23 9Q12 0 2 16M30 16C30 29 15 35 6 26L2 30V19L13 20L9 23Q20 32 30 16"/>
+  <circle class="r" cx="16" cy="16" r="3.1"/>
+ </g>
+ <!-- Crest, seal, sunrise. -->
+ <g transform="translate(0 96)">
+  <path d="M1 26Q6 20 9 13C16-1 31 4 29 15Q26 10 23 14C14 24 28 24 31 23Q22 30 12 27Z"/>
+  <path class="b" d="M3 26Q10 21 13 15Q18 7 25 10Q9 23 25 25Z"/>
+  <path class="w" d="M5 23C13 16 8 12 17 7Q22 4 25 8Q30 9 28 14Q27 11 25 13Q27 9 22 11Q18 9 15 14Z"/>
+  <path class="s" d="M1 28q6-2 15 0t15-1" stroke-width="2" fill="none"/>
+  <circle class="b" cx="9" cy="7" r="1.8"/>
+ </g>
+ <g transform="translate(32 96) rotate(-7 16 16)">
+  <path class="r" d="M3 3Q10 1 28 3Q31 10 29 29L4 30Q1 22 3 3Z"/>
+  <path d="M7 21L6 7L25 6M25 10L26 25L7 26" stroke="#fff3d8" stroke-width="1.5" fill="none"/>
+  <path class="w" d="M13 9L19 8L17 18H15Z"/><circle class="w" cx="16" cy="21.5" r="2"/>
+ </g>
+ <g transform="translate(64 96)">
+  <path stroke="#d39638" stroke-linecap="round" stroke-width="2.4" d="M16 2V5M5 7L8 9M27 7L24 9M2 17H5M30 17H27"/>
+  <circle class="r" cx="16" cy="17" r="8.6"/>
+  <path class="w" d="M8 19h15v5H8Z"/>
+  <path d="M1 20L31 19Q25 23 1 20M5 24L28 23Q26 26 5 24M11 27L21 26L14 29Z"/>
+ </g>
+ <!-- Folded paper crane. -->
+ <g transform="translate(96 96)" stroke="#163c58" stroke-width=".85" stroke-linejoin="round">
+  <path class="w" d="M1 11L12 16L7 2L17 13L26 7L20 17L25 10L31 14L26 14L20 23L15 26L11 22Z"/>
+  <path fill="#92b7cb" d="M12 16L7 2L17 17L15 22Z"/>
+  <path fill="#d3e3e3" d="M17 17L26 7L20 19L15 22Z"/>
+  <path class="w" d="M17 17L28 24L15 23L5 29Z"/>
+  <path fill="#e7b578" d="M5 29L17 17L15 23Z"/>
+  <path fill="#db4832" stroke="none" d="M25 10L31 14L26 14Z"/>
+ </g>
+</svg>

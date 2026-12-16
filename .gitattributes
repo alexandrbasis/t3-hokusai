@@ -1,0 +1,6 @@
+* text=auto eol=lf
+themes/*.json linguist-generated=true
+src/assets/*.svg linguist-vendored=false
+*.png binary
+*.webp binary
+*.gif binary

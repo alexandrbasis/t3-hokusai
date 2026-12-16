@@ -1,0 +1,91 @@
+/* Paper and sea. Static fibers stay fixed when the list scrolls. */
+:root{
+ --hw-scheme:light;
+ --hw-rice:#f1e5ca;--hw-edge:#805d3047;
+ --hw-current:#dae4e1;--hw-mark:#214f72;
+ --hw-foam:#fff6df;--hw-rim:#235579;--hw-tide:#497fa1;--hw-sun:#bf4432;
+ --hw-sheen:rgba(255,252,239,.45);--hw-cut:rgba(255,251,238,.85)
+}
+:root.dark{
+ --hw-scheme:dark;
+ --hw-rice:#182536;--hw-edge:#8aa6b039;
+ --hw-current:#274059;--hw-mark:#aacce0;
+ --hw-foam:#e9f2ee;--hw-rim:#89bad0;--hw-tide:#386883;--hw-sun:#ff9475;
+ --hw-sheen:rgba(205,225,242,.085);--hw-cut:rgba(193,214,234,.26)
+}
+:root{
+ --hw-grain:HW_GRAIN;
+ --hw-lines:HW_WAVES;
+}
+[data-slot="sidebar-inner"]{
+ background-color:color-mix(in srgb,var(--hw-rice) 83%,transparent)!important;
+ background-image:var(--hw-grain),var(--hw-lines),
+   radial-gradient(ellipse 97% 54% at 0% 7%,color-mix(in srgb,var(--hw-card) 55%,transparent),transparent),
+   linear-gradient(to top,color-mix(in srgb,var(--hw-blue) 9%,transparent),transparent 46%),
+   linear-gradient(103deg,transparent 13%,var(--hw-sheen) 42%,transparent 67%)!important;
+ background-size:176px 176px,min(110.294%,420px) auto,100% 100%,100% 100%,100% 100%!important;
+ background-repeat:repeat,repeat-x,no-repeat,no-repeat,no-repeat!important;
+ background-position:0 0,left bottom,center,center,center!important;
+ box-shadow:inset -1px 0 var(--hw-edge),inset -5px 0 10px -7px var(--hw-shadow);
+}
+[data-slot="sidebar-inner"] [data-sidebar-row][aria-current="page"]{
+ background:linear-gradient(100deg,var(--hw-current),color-mix(in srgb,var(--hw-current) 61%,var(--hw-paper)))!important;
+ border-radius:.38rem!important;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hw-mark) 26%,transparent),0 1px 3px var(--hw-shadow)!important;
+ color:var(--hw-ink)!important;
+}
+[data-slot="sidebar-inner"] [data-sidebar-row][aria-current="page"]::before{
+ content:"";position:absolute;top:10%;bottom:10%;inset-inline-start:1px;
+ width:3px;border-radius:60% 25% 70% 40%;background:var(--hw-mark);pointer-events:none
+}
+[data-slot="sidebar-inner"] [data-sidebar-row][aria-current="page"]:focus-visible{
+ outline:2px solid var(--hw-mark)!important;outline-offset:-2px
+}
+[data-slot="sidebar-inner"] [data-project-folder]:hover,
+[data-thread-item] [data-sidebar-row]:not([aria-current="page"]):hover{
+ background-color:color-mix(in srgb,var(--hw-blue) 9%,transparent)!important
+}
+HW_ICONS
+[data-slot="sidebar-inner"] [data-project-folder] > span[dir]{color:var(--hw-ink)!important;font-weight:560}
+/* Keep native sizing, shortcuts, menus and the editor's focus handling. */
+[data-slot="composer-shell"]{
+ --glass-opacity:84%!important;--glass-blur:18px!important;--glass-saturation:128%!important;
+ --chat-composer-outline:color-mix(in srgb,var(--hw-blue) 24%,transparent)!important;
+}
+[data-slot="composer-shell"]::before,
+[data-slot="composer-shell"][data-context-row] [data-slot="composer-host"]::before{
+ background-image:linear-gradient(127deg,var(--hw-sheen),transparent 37%,transparent 75%,var(--hw-sheen))!important;
+}
+@property --hw-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes hw-current{from{--hw-angle:0deg}to{--hw-angle:360deg}}
+/* T3 moves its outline to the editor when Stash or another banner is attached.
+   Keep the shadow and the working animation on that same surface. */
+[data-slot=composer-shell]:not(:has([data-composer-banner-surface=attached])) [data-slot=composer-host],
+[data-slot=composer-shell]:has([data-composer-banner-surface=attached]) [data-chat-composer-main-surface]{
+ box-shadow:inset 0 1px 0 var(--hw-cut),0 7px 21px var(--hw-shadow),0 1px 3px var(--hw-shadow);
+ &:focus-within{
+  box-shadow:inset 0 1px 0 var(--hw-cut),0 7px 24px var(--hw-shadow),0 0 0 1px color-mix(in srgb,var(--hw-blue) 64%,transparent)
+ }
+ transition:var(--hw-focus,none);
+ HW_RUNNING &::after{
+  content:"";pointer-events:none;position:absolute;
+  inset:-1px!important;z-index:21!important;border-radius:inherit;
+  padding:2px;box-sizing:border-box;border:0!important;box-shadow:none!important;
+  background:conic-gradient(from var(--hw-angle),var(--hw-tide),var(--hw-rim) 12%,var(--hw-foam) 18%,var(--hw-rim) 23%,var(--hw-tide) 39%,var(--hw-sun) 50%,var(--hw-foam) 54%,var(--hw-sun) 56%,var(--hw-rim) 65%,var(--hw-tide) 88%,var(--hw-tide))!important;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  @media(prefers-reduced-motion:no-preference){animation:hw-current 6s linear infinite}
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ [data-slot="composer-shell"]{--glass-opacity:100%!important}
+ [data-slot="sidebar-inner"]{background-color:var(--hw-rice)!important}
+}
+
+
+/* Preserve the home link, its accessible name, and the measured text width. */
+@media(forced-colors:none){
+a>span>svg[aria-label=T3]{color:var(--hw-ink);transform:scale(1.14);transform-origin:left center}
+a>span>svg[aria-label=T3]+span{color:transparent!important;position:relative;overflow:visible!important;color-scheme:light}
+:root.dark a>span>svg[aria-label=T3]+span{color-scheme:dark}
+a>span>svg[aria-label=T3]+span::after{content:"";position:absolute;inset:-.2em 0;pointer-events:none;background:HW_MARK center/contain no-repeat}
+}

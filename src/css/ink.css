@@ -1,0 +1,126 @@
+/* The glyphs are backgrounds on the existing SVGs. No hit target is replaced. */
+@keyframes hw-breaker{50%{transform:translateY(-1px) rotate(-7deg)}}
+@media(forced-colors:none){
+ :root{
+  --hw-stamps:HW_STAMPS;
+  --hw-brush:HW_BRUSH;
+  --hw-gold:#985224
+ }
+ :root.dark{--hw-gold:#f4bd77}
+ :is([data-slot=sidebar-inner],[data-thread-details-card],[data-right-panel-tabbar],[data-chat-header])
+ svg:is(.lucide-search,.lucide-settings,.lucide-folder,.lucide-history):not(.size-full),
+ [data-slot=sidebar-footer] button>svg:is(.lucide-git-pull-request-arrow,.lucide-circle-dot,.lucide-chart-no-axes-column,.lucide-refresh-cw),
+ [data-thread-item] button[aria-label]>svg:is(.lucide-clock,.lucide-check,.lucide-alarm-clock),
+ [data-thread-item] .text-info-foreground>svg.lucide-alarm-clock,
+ [data-thread-item] span.font-medium>svg:is(.lucide-circle-dashed,.lucide-circle-dot-dashed,.lucide-message-circle-question-mark,.lucide-message-circle-question),
+ [data-thread-item] .text-error-foreground>svg.lucide-circle-alert,
+ [data-chat-composer-form] button[type=submit]>svg[viewBox="0 0 14 14"]{
+  color-scheme:var(--hw-scheme);
+  background:var(--hw-stamps) var(--hw-tile,0 0)/400% 400% no-repeat;
+  &>*{visibility:hidden}
+  &.lucide-settings{--hw-tile:33.333% 0}
+  &.lucide-folder{--hw-tile:66.667% 0}
+  &.lucide-history{--hw-tile:100% 0;scale:1.17}
+  &.lucide-alarm-clock{--hw-tile:0 33.333%;scale:1.15}
+  .text-info-foreground>&.lucide-alarm-clock{--hw-tile:33.333% 33.333%}
+  &.lucide-clock{--hw-tile:66.667% 33.333%;scale:1.15}
+  &.lucide-check{--hw-tile:100% 33.333%;scale:1.2}
+  &.lucide-git-pull-request-arrow{--hw-tile:0 66.667%}
+  &.lucide-circle-dot{--hw-tile:33.333% 66.667%}
+  &.lucide-chart-no-axes-column{--hw-tile:66.667% 66.667%}
+  &.lucide-refresh-cw{--hw-tile:100% 66.667%}
+  &.lucide-circle-dashed{
+   --hw-tile:0 100%;scale:1.18;
+   @media(prefers-reduced-motion:no-preference){[aria-current=page] &{animation:hw-breaker 2.7s ease-in-out infinite}}
+  }
+  &.lucide-circle-alert{--hw-tile:33.333% 100%;scale:1.12}
+  &:is(.lucide-circle-dot-dashed,.lucide-message-circle-question-mark,.lucide-message-circle-question){
+   --hw-tile:66.667% 100%;scale:1.1
+  }
+  &[viewBox="0 0 14 14"]{--hw-tile:100% 100%;width:1.53rem;height:1.53rem}
+ }
+ /* A returned thread and a future wake time both use AlarmClock in T3. */
+ [data-thread-item]{
+  & button:has(>.lucide-alarm-clock){color:var(--hw-gold);text-shadow:0 0 4px var(--hw-paper)}
+  & .text-info-foreground:has(>.lucide-alarm-clock){color:var(--hw-mark)}
+  & button:has(>.lucide-alarm-clock-off,>.lucide-undo-2){color:var(--hw-mark)}
+  & button>.lucide-alarm-clock-off>path[d="m2 2 20 20"],& button>.lucide-undo-2>path:first-child{
+   stroke:light-dark(#bd422c,#ff886b);stroke-width:2.8;color-scheme:var(--hw-scheme)
+  }
+  & button:has(>.lucide-clock,>.lucide-check,>.lucide-alarm-clock-off,>.lucide-undo-2):is(:hover,:focus-visible){
+   background:color-mix(in srgb,var(--hw-paper) 76%,transparent)
+  }
+ }
+ [data-thread-item] span.font-medium{
+  &:has(>.lucide-circle-dashed){color:var(--hw-mark)}
+  &:has(>.lucide-circle-dot-dashed,>.lucide-message-circle-question-mark,>.lucide-message-circle-question){color:var(--hw-gold)}
+ }
+ [data-chat-composer-form] button[type=submit]:has(>svg[viewBox="0 0 14 14"]){
+  background-color:#1e5077;
+  &:disabled{background-color:color-mix(in srgb,var(--hw-mark) 32%,var(--hw-paper))}
+  &:disabled>svg{opacity:.76}
+  &:enabled:hover{background-color:#276a92}
+  @media(prefers-reduced-motion:no-preference){
+   &>svg{transition:var(--hw-lift,none)}
+   &:enabled:hover>svg{transform:translate(1px,-1.5px) rotate(-6deg)}
+  }
+ }
+
+ /* Keep the paper's rough edge behind content, selections and keyboard focus. */
+ [data-workspace-area=conversation] :is([data-user-message-bubble].bg-message,
+ [data-message-role=assistant] [data-assistant-citation-source],[data-timeline-row-kind=sent-message] [data-assistant-citation-source]){
+  position:relative;isolation:isolate;
+  &::before{
+   content:"";position:absolute;pointer-events:none;z-index:-1;
+   inset:-.12rem -.58rem;
+   border-radius:.52rem .36rem .65rem .4rem;
+   background:var(--hw-grain) 15% 0/154px 154px,var(--hw-card);
+   opacity:.47;
+   clip-path:polygon(0 0,11% 1px,24% 0,36% 1.5px,63% 0,81% 1px,100% 0,
+    calc(100% - 1px) 29%,100% 57%,calc(100% - 1.4px) 78%,100% 100%,
+    83% calc(100% - 1px),62% 100%,45% calc(100% - 1.4px),26% 100%,13% calc(100% - 1px),0 100%,
+    1px 65%,0 46%,1.3px 31%)
+  }
+  &[data-user-message-bubble]{
+   background:none!important;box-shadow:none;
+   &::before{
+    inset:0;opacity:1;
+    border-radius:.88rem .55rem .8rem .63rem;
+    background:var(--hw-grain) 0 0/176px 176px,linear-gradient(106deg,var(--hw-card),color-mix(in srgb,var(--hw-card) 94%,var(--hw-blue)));
+    box-shadow:inset 0 0 0 1px var(--hw-edge)
+   }
+  }
+ }
+
+ /* Both the floating details card and the docked workspace shell. */
+ :is([data-thread-details-card],[data-workspace-area=panel][data-preview-panel-mode]){
+  --hw-sheet:83%;
+  @media(prefers-reduced-transparency:reduce){--hw-sheet:100%}
+  background:linear-gradient(165deg,color-mix(in srgb,var(--hw-card) 86%,transparent),color-mix(in srgb,var(--hw-paper) 37%,transparent)),
+   var(--hw-grain) 0 0/176px 176px,
+   var(--hw-lines) right bottom/min(100%,24rem) auto no-repeat,
+   color-mix(in srgb,var(--hw-rice) var(--hw-sheet),transparent)!important;
+  border-color:var(--hw-edge)
+ }
+ [data-thread-details-card]{
+  backdrop-filter:blur(14px);
+  box-shadow:0 5px 14px var(--hw-shadow),inset 0 1px var(--hw-cut)
+ }
+ [data-right-panel-tabbar]{
+  background:var(--hw-grain) center/176px 176px;
+  box-shadow:inset 0 -1px var(--hw-edge)
+ }
+
+ /* Same six-pixel drag area, even where the bristles thin out. */
+ [data-slot=scroll-area-thumb]{
+  color-scheme:var(--hw-scheme);
+  background:var(--hw-brush) center/100% 100% no-repeat;
+  &:hover{background-color:var(--hw-shadow)}
+ }
+ :not(iframe)::-webkit-scrollbar-thumb{
+  color-scheme:var(--hw-scheme);
+  background:var(--hw-brush) center/100% 100% no-repeat;
+ }
+ :not(iframe)::-webkit-scrollbar-thumb:hover{background-color:var(--hw-shadow)}
+ .chat-markdown pre{scrollbar-color:auto;scrollbar-width:auto}
+}

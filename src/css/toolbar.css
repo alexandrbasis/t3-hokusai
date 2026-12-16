@@ -1,0 +1,52 @@
+/* SidebarThreadHeader. The search and project menus keep their own triggers,
+   localized accessible names, focus order, and keyboard shortcuts. */
+@media(forced-colors:none){
+ [data-sidebar=group]>.isolate:has(>div>.lucide-search){
+  flex-direction:column;align-items:stretch;gap:7px;container-type:inline-size;
+  padding-inline:2px;color-scheme:var(--hw-scheme);
+  &>div:first-child,&>div+div>button{
+   height:40px;border-radius:10px;
+   background:light-dark(#fffaeab8,#253c52c9);
+   box-shadow:inset 0 0 0 1px light-dark(#20466341,#b2d5e754),0 1px 2px var(--hw-shadow)
+  }
+  &>div:first-child{
+   flex:none;padding:0 2px 0 10px;gap:7px;color:var(--hw-ink);
+   &:focus-within{outline:2px solid var(--hw-mark);outline-offset:-2px}
+   & input{height:36px}
+   & input::placeholder{color:var(--hw-muted)}
+   & button{width:36px;height:36px;border-radius:8px}
+   & .lucide-search,& .lucide-history{width:19px;height:19px;scale:1}
+   & button:has(>.lucide-history){background-image:linear-gradient(var(--hw-edge) 0 0);background-size:1px 50%;background-repeat:no-repeat;background-position:left}
+  }
+  &>div+div{
+   gap:6px;
+   &>button{
+    flex:.94;min-width:0;gap:5px;color:var(--hw-ink);
+    font-size:clamp(12px,5.6cqw,14px);font-weight:550;letter-spacing:-.015em;
+    &::after{content:attr(aria-label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    &[aria-label^="Projects:"]::after{content:"Projects"}
+    &:is(:hover,[aria-expanded=true]):enabled{background:var(--hw-current)}
+    &:focus-visible{outline:2px solid var(--hw-mark);outline-offset:1px}
+    &>.lucide-folder{width:19px;height:19px}
+    &::before{
+     content:"";order:1;width:5px;height:5px;margin:-2px 2px 0 1px;
+     border:solid currentColor;border-width:0 1px 1px 0;rotate:45deg;opacity:.7
+    }
+    &:has(>.lucide-square-pen){
+     flex:1;isolation:isolate;color:#fff7e5;background:light-dark(#1d486c,#35688b);
+     &:enabled:hover{background:light-dark(#285d84,#427a9d)}
+     &::before{
+      position:absolute;inset:0;z-index:-1;width:auto;height:auto;margin:0;border:0;rotate:none;
+      background:var(--hw-lines) right bottom/125px auto;filter:brightness(3.7) saturate(.35);
+      mask-image:linear-gradient(-28deg,black,transparent 58%)
+     }
+     &>svg{width:20px;height:20px;stroke:none;background:HW_PEN center/contain no-repeat}
+    }
+    @container(max-width:225px){
+     gap:3px;
+     &:not(:has(>.lucide-square-pen))::before{display:none}
+    }
+   }
+  }
+ }
+}

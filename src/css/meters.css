@@ -1,0 +1,45 @@
+/* UsageRow is shared with CPU and memory. Limit decoration to the two usage blocks.
+   In remaining mode, mirror the whole scale, including its time marker, but keep
+   the bow pointed forward. The boat is always at the used fraction. */
+@keyframes hw-bob{50%{transform:translateY(-.8px) rotate(-3deg)}}
+@media(forced-colors:none){
+ [data-thread-details-card] section:has(>div>#thread-details-context-heading){--hw-delay:-1.8s}
+ [data-thread-details-card] section:has(>div>:is(#thread-details-usage-heading,#thread-details-context-heading)) [aria-label]{
+  --hw-dir:1;
+  --hw-sea:var(--hw-rim);
+  &:is(HW_REMAINING){--hw-dir:-1}
+  &:has(>.text-warning-foreground){--hw-sea:var(--warning)}
+  &:has(>.text-error-foreground){--hw-sea:var(--error)}
+  &>span.relative:nth-child(2){
+   --hw-ripple:HW_RIPPLES;
+   height:.46rem;top:.23rem;margin-inline:.12rem;
+   scale:var(--hw-dir) 1;
+   pointer-events:none;
+   &, &>[style*=width]{background:none!important;border-radius:0}
+   &::before,&>[style*=width]::before{
+    content:"";position:absolute;inset:0;
+    mask:var(--hw-ripple) left/1.16rem 100% repeat-x;
+    background:var(--hw-sea)
+   }
+   &::before{background:var(--hw-rim);opacity:.28}
+   &>[style*=width]{
+    --hw-end:100%;
+    HW_FLOOR
+    transition:var(--hw-level,none)
+   }
+   &:not(:has(>[style*=width]))::after,&>[style*=width]::after{
+    content:"";position:absolute;left:var(--hw-end,0%);bottom:calc(100% - .235rem);
+    width:1.28rem;aspect-ratio:26/20;
+    translate:-50% 0;scale:var(--hw-dir) 1;
+    transform-origin:50% 90%;
+    color-scheme:var(--hw-scheme);
+    background:HW_SKIFF center/contain no-repeat;
+    animation:var(--hw-rock,none) 4.6s ease-in-out var(--hw-delay,0s) infinite
+   }
+   &>[style*=left]{
+    height:.46rem;width:2px;top:.14rem;
+    background:var(--hw-ink);border-radius:1px;box-shadow:0 0 0 1px var(--hw-paper)
+   }
+  }
+ }
+}
