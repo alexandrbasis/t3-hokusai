@@ -7,8 +7,6 @@
   <a href="https://github.com/alexandrbasis/t3-hokusai/releases/latest/download/hokusai-wave.json"><b>Download Hokusai Wave</b></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/alexandrbasis/t3-hokusai/releases/latest/download/hokusai-themes.zip">All five themes · ZIP</a>
-  &nbsp; · &nbsp;
-  <a href="README.ru.md">По-русски</a>
 </p>
 
 When your agent starts work, cranes fly over the wave and a boat crosses the bay. The scene goes still when the agent finishes or waits for your reply.
