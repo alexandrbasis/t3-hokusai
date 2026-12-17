@@ -13,7 +13,7 @@ When your agent starts work, cranes fly over the wave and a boat crosses the bay
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/studio-night.png">
-  <img width="100%" src="docs/images/studio-day.png" alt="T3 Code with a paper sidebar, a tree that reaches across the window and an indigo composer. The project names are examples.">
+  <img width="100%" src="docs/images/studio-day.png" alt="A cherry tree reaches from the T3 Code sidebar over the wave. The prompt box and sidebar share a paper texture and a pattern of small waves.">
 </picture>
 
 <p align="center">
@@ -27,11 +27,13 @@ When your agent starts work, cranes fly over the wave and a boat crosses the bay
 <img src="docs/images/motion.gif" width="100%" alt="Cranes fly past the cherry tree as petals fall over the moving sea.">
 </details>
 
-## Install a theme
+## Install or update a theme
 
 1. Download [Hokusai Wave](https://github.com/alexandrbasis/t3-hokusai/releases/latest/download/hokusai-wave.json) or unzip the [full set](https://github.com/alexandrbasis/t3-hokusai/releases/latest/download/hokusai-themes.zip).
 2. In T3 Code, open `Settings → Appearance → Add theme`.
-3. Drop the JSON file into the dialog. If T3 shows a preview, select `Add theme`. If you import several files, choose a theme in `Appearance`.
+3. Drop the JSON files into the dialog. If T3 shows a preview, select `Add theme`.
+4. If T3 shows `Already installed`, select `Update existing` to replace the old version. To keep your own edits in a separate copy, select `Keep both`.
+5. If you import several files, choose a theme in `Appearance`.
 
 Each JSON file includes the artwork and both color palettes. T3 draws the scene with CSS and SVG. You can use it offline.
 
@@ -68,7 +70,9 @@ Hokusai Wave starts in spring. During a long run, the seasons change about every
 
 ## Inside the theme
 
-A tree grows out of the paper sidebar. Small ink stamps mark projects, and a folded crane marks the send button. In the usage panel, the boat on each wave shows how much of the limit you used. It moves toward the right even when T3 displays the amount left.
+On the start screen, the prompt box matches the paper and wave pattern in the sidebar. A folded crane marks the send button. In a conversation, the waves show faintly through the paper behind the messages.
+
+Small ink stamps mark projects in the sidebar. In the usage panel, the boat on each wave shows how much of the limit you used. It moves toward the right even when T3 displays the amount left.
 
 If you prefer a still scene, turn on Reduce Motion in your system settings. T3 keeps the illustration when the agent works.
 

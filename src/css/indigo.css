@@ -33,39 +33,38 @@
    }
   }
   [data-slot=composer-shell]{
-   --hw-deep:#102841f5;
-   @media(prefers-reduced-transparency:reduce){--hw-deep:#102841}
    &::before,[data-slot=composer-host]::before,[data-slot=composer-host]::after{display:none}
    & [data-slot=composer-host]{box-shadow:none!important;counter-reset:hw-pics}
-   /* Restrict the light foreground to the editor and the context strip.
-      Banners, dialogs and stashed drafts keep their own palette. */
+   /* Back the sidebar's rice paper with its normal base so the seascape
+      cannot tint the two halves of the draft different colors. */
+   & [data-chat-composer-main-surface],& [data-slot=composer-context-strip],&::after{
+    background:var(--hw-grain) 0 0/176px 176px,var(--hw-wash),
+     color-mix(in srgb,var(--hw-rice) 78%,var(--hw-paper))!important;
+    background-blend-mode:soft-light,normal,normal,normal!important;backdrop-filter:none!important
+   }
    & [data-chat-composer-main-surface],& [data-slot=composer-context-strip]{
-    --contrast-foreground:#fff4de;--contrast-placeholder:#dee8ed;
-    --contrast-muted-foreground:#c6dce6;--contrast-icon-muted:#ccdee6;
-    --contrast-ring:#ffbd82;--contrast-accent:#37607c;--contrast-accent-foreground:#fff6df;
-    color:var(--contrast-foreground);backdrop-filter:blur(10px)!important;
-    background-blend-mode:soft-light,normal!important
+    --contrast-foreground:var(--contrast-sidebar-foreground,var(--hw-ink));
+    --contrast-placeholder:var(--hw-muted);--contrast-muted-foreground:var(--hw-muted);--contrast-icon-muted:var(--hw-muted);
+    color:var(--contrast-foreground)
    }
    & [data-chat-composer-main-surface]{
-    isolation:isolate;
-    background:var(--hw-grain) 0 0/166px 166px,linear-gradient(160deg,#1d405bd9,transparent 83%),var(--hw-deep)!important;
-    box-shadow:0 10px 24px #071c3536,inset 0 1px #ffeac975;
+    isolation:isolate;--hw-lip:inset 0 1px var(--hw-edge);
+    box-shadow:0 8px 22px var(--hw-shadow),var(--hw-lip);
+    &:focus-within{--hw-lip:inset 0 2px var(--hw-mark)}
     &::before{
      content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;border-radius:inherit;
-     background:var(--hw-lines) bottom right/24rem auto repeat-x;filter:brightness(3);
+     background:var(--hw-lines) bottom right/24rem auto repeat-x;
      mask-image:linear-gradient(0deg,#0009,transparent 70%)
     }
     &::after{display:none}
-    &:focus-within{box-shadow:0 10px 24px #071c3540,inset 0 2px #efc69c}
    }
    &[data-context-row] [data-chat-composer-main-surface]{
-    border-radius:1rem 1rem 0 0;box-shadow:inset 0 1px #ffeac975;
-    &:focus-within{box-shadow:inset 0 2px #efc69c}
+    border-radius:1rem 1rem 0 0;box-shadow:var(--hw-lip)
    }
    & [data-slot=composer-context-strip]{
-    color:#c6dce6!important;background:var(--hw-grain) 0 0/166px 166px,var(--hw-deep)!important;
-    padding-block:.38rem;border-radius:0 0 1rem 1rem;box-shadow:0 10px 22px #071c3538;
-    &::before{content:"";position:absolute;inset:0 1rem auto;height:1px;background:#88afbf66}
+    color:var(--hw-muted)!important;
+    padding-block:.38rem;border-radius:0 0 1rem 1rem;box-shadow:0 9px 22px var(--hw-shadow);
+    &::before{content:"";position:absolute;inset:0 1rem auto;height:1px;background:var(--hw-edge)}
    }
    & button[type=submit]:has(>svg[viewBox="0 0 14 14"]){
     background-color:#cb4b34;box-shadow:0 0 0 1px #fec49088,0 2px 5px #081d3980;
@@ -92,7 +91,7 @@
       position:absolute;top:calc(100% + .8rem);left:50%;translate:-50%;
       padding:.32rem .94rem;border-radius:2rem;white-space:pre;
       font-size:.76rem;line-height:1.55;font-weight:500;letter-spacing:.01em;
-      color:#f7eedb;background:#102841dc;backdrop-filter:blur(9px);
+      color:var(--hw-ink);box-shadow:0 1px 4px var(--hw-shadow),inset 0 0 0 1px var(--hw-edge);
       pointer-events:none;user-select:none
      }
      &:has([data-prompt-stash-badge])::after{content:"⌘S  Stash    ·    ⇧⌘M  Model    ·    ⌘U  Usage"}

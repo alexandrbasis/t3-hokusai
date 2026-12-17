@@ -150,8 +150,18 @@ export function art(base: string, mode: Mode) {
     .replace(/\n\s*/g, '')
 }
 
+// Both scenes share the same viewBox and the same first frame. Only the
+// standalone layer gets a clock. The print inherits the sea's coordinates.
+export function sailboat(source: string) {
+  const moored = source.replace(/^<svg[^>]*>|<\/svg>$/g, '')
+  const bob = '@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(5px) rotate(3deg)}}'
+  const motion = '.p>g{animation:bob 5s cubic-bezier(.3333,0,.6667,1) infinite}'
+  const sailing = source.replace('</style>', bob + motion + '</style>')
+  return { moored, sailing }
+}
+
 // Idle chats and reduced motion use the same print, without an animation clock.
-export function still(mode: Mode) {
+export function still(mode: Mode, moored: string) {
   const id = mode === 'wave' ? 'spring' : mode
   const [a, b, c, d, e, f, g] = moods[id]
   const foliage = id === 'spring' ? cherry : id === 'summer' ? green : id === 'autumn' ? maple : ''
@@ -178,7 +188,7 @@ export function still(mode: Mode) {
  <path d="M1017 652Q1184 593 1268 438l18-8 14 6 16-8 18 6Q1440 617 1580 652Z" fill="#254767"/>
  <path d="M1224 508l44-70 18-8 14 6 16-8 18 6 45 80-19-14-7 15-10-13-6 18-10-22-10 29-8-30-11 17-7-12-11 21-12-27-11 17-10-14Z" fill="#f7f1e5"/></g>
  <path d="M0 640H1600V1000H0Z" fill="#285778"/><path d="M0 640H1600V1000H0Z" fill="url(#s)"/>
- <g stroke="#132a44" stroke-width="2"><path d="M1269 659l25 16h41l15-16ZM1304 659v-71l32 8v60Z" fill="#e2cda4"/><path d="M1304 625l32 4m-32-22 32 5m-16-20v65" fill="none"/></g>
+ ${moored}
  <use href="#curl" transform="translate(1200 670) scale(-.33 .33)"/><use href="#curl" transform="translate(-40 150) scale(.86)"/>
  <path d="M0 949q90 18 165-7t205 8t218-8t237 0t215 6t214-7t204 2t180 12v100H0Z" fill="#193958" stroke="#8aa7bb" stroke-width="2"/>
  </svg>${canopy(bough(id))}</svg>`

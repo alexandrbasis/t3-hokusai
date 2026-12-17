@@ -16,7 +16,7 @@
  }
  @media(prefers-reduced-transparency:no-preference){
  [data-slot=sidebar-wrapper]:has([data-slot=sidebar-inset]:not([inert]) [data-chat-workspace-drop-target]) [data-app-sidebar]>[data-slot=sidebar-inner]{
-  background-color:color-mix(in srgb,var(--hw-rice) 55%,transparent)!important
+  background-color:color-mix(in srgb,var(--hw-rice) 78%,transparent)!important
  }
  }
 }

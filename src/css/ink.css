@@ -66,29 +66,18 @@
   }
  }
 
- /* Keep the paper's rough edge behind content, selections and keyboard focus. */
- [data-workspace-area=conversation] :is([data-user-message-bubble].bg-message,
- [data-message-role=assistant] [data-assistant-citation-source],[data-timeline-row-kind=sent-message] [data-assistant-citation-source]){
-  position:relative;isolation:isolate;
+ /* Only the user's bubble has a separate paper edge. */
+ [data-workspace-area=conversation] [data-user-message-bubble].bg-message{
+  position:relative;isolation:isolate;background:none!important;box-shadow:none;
   &::before{
-   content:"";position:absolute;pointer-events:none;z-index:-1;
-   inset:-.12rem -.58rem;
-   border-radius:.52rem .36rem .65rem .4rem;
-   background:var(--hw-grain) 15% 0/154px 154px,var(--hw-card);
-   opacity:.47;
+   content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;
+   border-radius:.88rem .55rem .8rem .63rem;
+   background:var(--hw-grain) 0 0/176px 176px,linear-gradient(106deg,var(--hw-card),color-mix(in srgb,var(--hw-card) 94%,var(--hw-blue)));
+   box-shadow:inset 0 0 0 1px var(--hw-edge);
    clip-path:polygon(0 0,11% 1px,24% 0,36% 1.5px,63% 0,81% 1px,100% 0,
     calc(100% - 1px) 29%,100% 57%,calc(100% - 1.4px) 78%,100% 100%,
     83% calc(100% - 1px),62% 100%,45% calc(100% - 1.4px),26% 100%,13% calc(100% - 1px),0 100%,
     1px 65%,0 46%,1.3px 31%)
-  }
-  &[data-user-message-bubble]{
-   background:none!important;box-shadow:none;
-   &::before{
-    inset:0;opacity:1;
-    border-radius:.88rem .55rem .8rem .63rem;
-    background:var(--hw-grain) 0 0/176px 176px,linear-gradient(106deg,var(--hw-card),color-mix(in srgb,var(--hw-card) 94%,var(--hw-blue)));
-    box-shadow:inset 0 0 0 1px var(--hw-edge)
-   }
   }
  }
 

@@ -16,14 +16,16 @@
 :root{
  --hw-grain:HW_GRAIN;
  --hw-lines:HW_WAVES;
+ --hw-wash:
+   radial-gradient(ellipse 97% 54% at 0% 7%,color-mix(in srgb,var(--hw-card) 55%,transparent),transparent),
+   linear-gradient(to top,color-mix(in srgb,var(--hw-blue) 9%,transparent),transparent 46%),
+   linear-gradient(103deg,transparent 13%,var(--hw-sheen) 42%,transparent 67%);
 }
 [data-slot="sidebar-inner"]{
  background-color:color-mix(in srgb,var(--hw-rice) 83%,transparent)!important;
- background-image:var(--hw-grain),var(--hw-lines),
-   radial-gradient(ellipse 97% 54% at 0% 7%,color-mix(in srgb,var(--hw-card) 55%,transparent),transparent),
-   linear-gradient(to top,color-mix(in srgb,var(--hw-blue) 9%,transparent),transparent 46%),
-   linear-gradient(103deg,transparent 13%,var(--hw-sheen) 42%,transparent 67%)!important;
+ background-image:var(--hw-grain),var(--hw-lines),var(--hw-wash)!important;
  background-size:176px 176px,min(110.294%,420px) auto,100% 100%,100% 100%,100% 100%!important;
+ background-blend-mode:soft-light,normal,normal,normal,normal;
  background-repeat:repeat,repeat-x,no-repeat,no-repeat,no-repeat!important;
  background-position:0 0,left bottom,center,center,center!important;
  box-shadow:inset -1px 0 var(--hw-edge),inset -5px 0 10px -7px var(--hw-shadow);
@@ -46,7 +48,17 @@
  background-color:color-mix(in srgb,var(--hw-blue) 9%,transparent)!important
 }
 HW_ICONS
-[data-slot="sidebar-inner"] [data-project-folder] > span[dir]{color:var(--hw-ink)!important;font-weight:560}
+/* Respect T3's contrast setting. Background work can dim the row and title separately. */
+[data-slot=sidebar-inner] [data-project-folder]>span:is([dir],.truncate){
+ color:var(--contrast-sidebar-foreground,var(--hw-ink))!important;font-weight:620
+}
+[data-thread-item] [data-sidebar-row]:not([aria-current=page],[aria-busy=true]){
+ &.opacity-70{opacity:1}
+ & span.text-start.text-sm{
+  color:var(--contrast-sidebar-foreground,var(--hw-ink))!important;
+  &.font-normal{font-weight:450}
+ }
+}
 /* Keep native sizing, shortcuts, menus and the editor's focus handling. */
 [data-slot="composer-shell"]{
  --glass-opacity:84%!important;--glass-blur:18px!important;--glass-saturation:128%!important;

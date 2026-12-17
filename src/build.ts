@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { optimize } from 'svgo'
-import { art, modes, still } from './art.ts'
+import { art, modes, sailboat, still } from './art.ts'
 import { grain, waves } from './paper.ts'
 import { packDrawing, packSheet } from './pack.ts'
 
@@ -69,10 +69,12 @@ const floor = Array.from({ length: 18 }, (_, index) => {
   return '&[style*="(' + value + '%,"]{width:' + value + '%!important}'
 }).join('')
 
+const boat = sailboat(drawing('boat'))
+assert(boat.sailing.includes('@keyframes bob') && !boat.moored.includes('@keyframes'))
 const canvas = sheet('canvas')
   .replaceAll('HW_RUNNING', running)
   .replaceAll('HW_AREA', '[data-workspace-area="conversation"]')
-  .replace('HW_BOAT', embed(svg('boat')))
+  .replace('HW_BOAT', embed(boat.sailing))
   .replace('HW_CRANES', embed(svg('cranes')))
   .replace('HW_STORM', embed(svg('storm')))
 const chrome = sheet('finish')
@@ -99,7 +101,7 @@ if (!check) mkdirSync(new URL('../themes/', import.meta.url), { recursive: true 
 for (const mode of modes) {
   const scene = canvas
     .replace('HW_SEA', embed(packDrawing(art(ocean, mode))))
-    .replace('HW_STILL', embed(packDrawing(compact(still(mode)))))
+    .replace('HW_STILL', embed(packDrawing(compact(still(mode, boat.moored)))))
   const css = packSheet(scene + common)
   assert(css.length <= 100_000, mode + ' exceeds the CSS limit')
   assert(
