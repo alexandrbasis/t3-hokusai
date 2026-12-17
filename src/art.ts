@@ -4,7 +4,6 @@ export type Mode = (typeof modes)[number]
 const names = modes.slice(1)
 const all = (n: number, fn: (i: number) => string) =>
   Array.from({ length: n }, (_, i) => fn(i)).join('')
-const svgStart = '<svg xmlns="http://www.w3.org/2000/svg"'
 const use = (id: string, x: number, y: number, r = 0, s = 1, c = '') =>
   `<use href="#${id}" transform="${[x || y ? `translate(${x} ${y})` : '', r ? `rotate(${r})` : '', s !== 1 ? `scale(${s})` : ''].filter(Boolean).join(' ')}"${c ? (/^#/.test(c) ? ' fill="' + c + '"' : ' class="' + c + '"') : ''}/>`
 const group = (cls: string, body: string) => `<g class="${cls}">${body}</g>`
@@ -145,53 +144,7 @@ export function art(base: string, mode: Mode) {
     .replace('</style>', css + '</style>')
     .replace('</defs>', defs + '</defs>')
     .replace('</svg>', show(weather) + '</svg>')
-  return `${svgStart}>${sea}${canopy(show((n) => bough(n, mode === 'wave')))}</svg>`
-    .replace(/>\s+</g, '><')
-    .replace(/\n\s*/g, '')
-}
-
-// Both scenes share the same viewBox and the same first frame. Only the
-// standalone layer gets a clock. The print inherits the sea's coordinates.
-export function sailboat(source: string) {
-  const moored = source.replace(/^<svg[^>]*>|<\/svg>$/g, '')
-  const bob = '@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(5px) rotate(3deg)}}'
-  const motion = '.p>g{animation:bob 5s cubic-bezier(.3333,0,.6667,1) infinite}'
-  const sailing = source.replace('</style>', bob + motion + '</style>')
-  return { moored, sailing }
-}
-
-// Idle chats and reduced motion use the same print, without an animation clock.
-export function still(mode: Mode, moored: string) {
-  const id = mode === 'wave' ? 'spring' : mode
-  const [a, b, c, d, e, f, g] = moods[id]
-  const foliage = id === 'spring' ? cherry : id === 'summer' ? green : id === 'autumn' ? maple : ''
-  return `${svgStart}><defs>${twig}${foliage}
- <linearGradient id="k" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".31" stop-color="${b}"/><stop offset=".54" stop-color="${c}"/></linearGradient>
- <pattern id="s" width="164" height="62" patternUnits="userSpaceOnUse"><path d="M0 8q20-8 41 0t41 0t41 0t41 0M0 34q41-11 82 0t82 0" stroke="#aac1cb" stroke-width="2" fill="none"/></pattern>
- <path id="bank" class="cloud" d="M0 0q5-26 40-18 28-31 55-4 31-46 64-1 33-22 52 6 31-6 39 17Q125 10 0 0" fill="#f8f0df" stroke="#ac967a"/>
- <g id="curl" fill="#224569" stroke="#132a44" stroke-width="2">
- <path d="M0 640c40-140 150-280 320-350 140-58 290-50 370 30 60 60 72 142 26 192-24 26-64 20-76-12-15-45-40-78-80-80-60 0-105 50-110 120-5 100 70 220 190 300 80 55 260 95 660 120v440H0Z"/>
- <path d="M630 475Q530 326 457 509Q418 655 638 839Q416 584 542 501Q587 433 630 475" fill="#417b9f" stroke="none"/>
- <path d="M0 640C40 500 150 360 320 290C460 232 610 240 690 320C810 440 680 604 640 500C692 573 786 398 636 326C439 196 119 406 0 640" fill="#f8f3e4"/>
- <path d="M54 597Q247 248 590 303M95 574Q290 273 556 323M138 565Q316 320 526 346M180 555Q310 391 498 376M220 550Q330 431 475 407M260 548Q344 467 450 448" fill="none" stroke="#739ab6" stroke-width="4"/>
- <path d="M369 274q-7-88 51-66q-26 2-24 61l30-5q6-86 46-57q-22 0-17 54l45-5q3-83 52-48q-29-4-27 50l57 10q23-60 49-22q-15-9-25 31l47 17q27-41 46-12q-19-6-29 24l34 32q32-29 48 5q-21-11-37 10l17 35q44-15 41 25q-10-16-38-9Q643 232 369 274Z" fill="#f6f0df"/>
- <path fill="#faf5e7" d="M399 269q-3-54 34-50l-9 46M461 258q1-44 36-44l-6 42M536 260q4-44 44-39l-15 44M613 278q24-40 49-19l-27 32M728 424q71-1 60 37-9-18-62-14v13q57 20 38 42-6-18-45-27l-5 13q50 24 16 53-1-22-29-37l-10 7q26 32-1 42l-14-37-15-5q0 34-26 20l14-29-10-17q-25 30-32 0l24-13C663 544 731 498 728 424"/>
- <path d="M405 183h.1M590 211h.1M667 242h.1M802 350h.1M773 320h.1M807 457h.1M756 550h.1M616 438h.1" stroke="#faf5e7" stroke-linecap="round" stroke-width="9"/>
- </g></defs>
- <style>@media(prefers-color-scheme:dark){stop{stop-color:${e}}stop:nth-child(2){stop-color:${f}}stop:last-child{stop-color:${g}}circle{fill:#f3e6c5}.cloud{fill:#314763;stroke:#4b6783}}
- @media(max-aspect-ratio:5/4){.east{transform:translateX(-275px)}}@media(max-aspect-ratio:4/5){.east{transform:translateX(-415px)}}@media(min-aspect-ratio:2/1){.east{transform:translateY(65px)}}</style>
- <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
- <rect width="1600" height="1000" fill="url(#k)"/>
- <use href="#bank" x="332" y="136"/>
- <g class="east"><circle cx="1395" cy="208" r="58" fill="#bf4331"/>
- <use href="#bank" x="877" y="324"/><use href="#bank" transform="translate(1103 298) scale(.7)"/>
- <path d="M1017 652Q1184 593 1268 438l18-8 14 6 16-8 18 6Q1440 617 1580 652Z" fill="#254767"/>
- <path d="M1224 508l44-70 18-8 14 6 16-8 18 6 45 80-19-14-7 15-10-13-6 18-10-22-10 29-8-30-11 17-7-12-11 21-12-27-11 17-10-14Z" fill="#f7f1e5"/></g>
- <path d="M0 640H1600V1000H0Z" fill="#285778"/><path d="M0 640H1600V1000H0Z" fill="url(#s)"/>
- ${moored}
- <use href="#curl" transform="translate(1200 670) scale(-.33 .33)"/><use href="#curl" transform="translate(-40 150) scale(.86)"/>
- <path d="M0 949q90 18 165-7t205 8t218-8t237 0t215 6t214-7t204 2t180 12v100H0Z" fill="#193958" stroke="#8aa7bb" stroke-width="2"/>
- </svg>${canopy(bough(id))}</svg>`
+  return `${sea}${canopy(show((n) => bough(n, mode === 'wave')))}`
     .replace(/>\s+</g, '><')
     .replace(/\n\s*/g, '')
 }

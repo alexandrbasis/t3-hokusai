@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { optimize } from 'svgo'
-import { art, modes, sailboat, still } from './art.ts'
+import { art, modes } from './art.ts'
+import { landscape, playback } from './playback.ts'
 import { grain, waves } from './paper.ts'
 import { packDrawing, packSheet } from './pack.ts'
 
@@ -47,8 +48,14 @@ const working = [
   '[data-timeline-row-kind=work-live]',
 ].join(',')
 const waiting = '[data-chat-composer-top-drawer],[data-v2-item-type=approval_request][role=group]'
-const running =
-  '[data-chat-canvas]:not([inert],[inert] *):has(' + working + '):not(:has(' + waiting + '))'
+const active = '[data-chat-canvas]:not([inert],[inert] *)'
+const running = active + ':has(' + working + '):not(:has(' + waiting + '))'
+// Each copy of the shared image needs both playback states. Flatten the
+// conditions because CSS doesn't allow nesting :has() inside another :has().
+function paneRunning(side: boolean) {
+  const pane = active + (side ? ':is' : ':not') + '([data-side-chat-pane] *)'
+  return `:root:has(${pane} :is(${working})):not(:has(${pane} :is(${waiting})))`
+}
 
 // Localized aria-label fragments distinguish remaining limits from used context.
 const remaining = [
@@ -69,14 +76,14 @@ const floor = Array.from({ length: 18 }, (_, index) => {
   return '&[style*="(' + value + '%,"]{width:' + value + '%!important}'
 }).join('')
 
-const boat = sailboat(drawing('boat'))
-assert(boat.sailing.includes('@keyframes bob') && !boat.moored.includes('@keyframes'))
+const boat = drawing('boat')
+const cranes = drawing('cranes')
 const canvas = sheet('canvas')
+  .replace('HW_MAIN_RUNNING', paneRunning(false))
+  .replace('HW_SIDE_RUNNING', paneRunning(true))
   .replaceAll('HW_RUNNING', running)
   .replaceAll('HW_AREA', '[data-workspace-area="conversation"]')
-  .replace('HW_BOAT', embed(boat.sailing))
-  .replace('HW_CRANES', embed(svg('cranes')))
-  .replace('HW_STORM', embed(svg('storm')))
+  .replace('HW_STORM', embed(packDrawing(playback(svg('storm')))))
 const chrome = sheet('finish')
   .replace('HW_ICONS', sheet('project-icons').replace('HW_PROJECTS', icon('project-icons')))
   .replace('HW_MARK', embed(drawing('wave-mark')))
@@ -99,9 +106,8 @@ for (const colors of [light, dark]) {
 }
 if (!check) mkdirSync(new URL('../themes/', import.meta.url), { recursive: true })
 for (const mode of modes) {
-  const scene = canvas
-    .replace('HW_SEA', embed(packDrawing(art(ocean, mode))))
-    .replace('HW_STILL', embed(packDrawing(compact(still(mode, boat.moored)))))
+  const artwork = packDrawing(landscape(art(ocean, mode), boat, cranes))
+  const scene = canvas.replace('HW_SEA', embed(artwork))
   const css = packSheet(scene + common)
   assert(css.length <= 100_000, mode + ' exceeds the CSS limit')
   assert(
@@ -110,7 +116,11 @@ for (const mode of modes) {
   )
   assert(css.includes('prefers-reduced-motion:no-preference') && css.includes(running))
   const images = [...css.matchAll(/url\("data:image\/svg\+xml,([^"]+)"\)/g)]
-  assert.equal(images.length, 15, mode + ' is missing artwork')
+  assert.equal(images.length, 12, mode + ' is missing artwork')
+  assert.equal(images.filter(([, data]) => data.includes('@keyframes roll{')).length, 1)
+  assert(artwork.includes('animation-play-state:var(--play,paused)!important'))
+  assert(artwork.includes('@keyframes sail') && artwork.includes('@keyframes flight'))
+  assert.equal(artwork.includes('@keyframes year'), mode === 'wave')
   const outside = css.replace(/url\("data:image\/svg\+xml,[^"]+"\)/g, '')
   assert(!/url\(/i.test(outside), 'Unexpected CSS URL in ' + mode)
   for (const [, data] of images) {

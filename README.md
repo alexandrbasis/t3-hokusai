@@ -9,7 +9,7 @@
   <a href="https://github.com/alexandrbasis/t3-hokusai/releases/latest/download/hokusai-themes.zip">All five themes · ZIP</a>
 </p>
 
-When your agent starts work, cranes fly over the wave and a boat crosses the bay. The scene goes still when the agent finishes or waits for your reply.
+While your agent works, cranes fly over the wave and a boat crosses the bay. The scene pauses when the agent finishes or waits for your reply. When work resumes, the animation continues from the same frame.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/studio-night.png">
@@ -39,7 +39,7 @@ Each JSON file includes the artwork and both color palettes. T3 draws the scene 
 
 ## The four seasons
 
-Hokusai Wave starts in spring. During a long run, the seasons change about every two minutes. A full cycle takes eight minutes. To keep one season, select its name below to download the file.
+Hokusai Wave starts in spring. Each season lasts about two minutes of work, so a full cycle takes eight minutes. Time on pause does not count. To keep one season, select its name below to download the file.
 
 <table>
   <tr>

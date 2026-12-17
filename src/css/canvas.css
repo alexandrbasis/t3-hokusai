@@ -1,39 +1,29 @@
 :root{--hw-paper:#f1e8d4;--hw-card:#f7f1e2;--hw-ink:#18263a;--hw-blue:#2d5f8a;--hw-muted:#36465a;--hw-shadow:#132a4424}
 :root.dark{--hw-paper:#15202e;--hw-card:#1a2636;--hw-ink:#ede5d3;--hw-blue:#92b7d7;--hw-muted:#cac2b1;--hw-shadow:#040d1b55}
-@keyframes hw-sail{0%,100%{transform:translateX(0)}20%{transform:translateX(6%)}70%{transform:translateX(-9%)}}
 @keyframes hw-storm{0%,100%{opacity:0}7%,82%{opacity:1}}
-@keyframes hw-flight{from{background-position:-48% 9%}to{background-position:148% 1%}}
-/* An SVG background has its own animation clock. Only attach animated
-   resources to the working chat, including during the cranes' flight. */
+/* Each background sees both clocks. Only the chosen pane's artwork is visible.
+   The extra pixels are outside the canvas. See playback.ts for the SVG side. */
 @media(prefers-reduced-motion:no-preference){
+ HW_MAIN_RUNNING{--hw-main:3px}
+ HW_SIDE_RUNNING{--hw-side:3px}
  HW_RUNNING{
   --hw-rock:hw-bob;--hw-level:width .55s ease-out;--hw-focus:box-shadow .2s ease;--hw-lift:transform .2s;
-  & > HW_AREA{
-   background-image:HW_SEA!important;
-   &::before,&::after{
-    content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
-   }
-   &::before{
-    z-index:-2;background-image:HW_BOAT;background-size:100% 100%;
-    animation:hw-sail 92s linear infinite;
-   }
-   &::after{
-    z-index:-1;background-image:HW_CRANES;background-size:30% auto;
-    animation:hw-flight 18s ease-in-out both;
-   }
-  }
-  &:has([data-slot=alert][data-variant=error]) > HW_AREA::after,
-  & > HW_AREA:has([data-v2-item-type=error])::after{
-   background-image:HW_STORM;background-size:100% 100%;background-position:center;
-   animation:hw-storm 25s ease both;
-  }
+  --hw-play:running;
  }
+}
+[data-side-chat-pane]{--hw-pane:4px}
+[data-chat-canvas]:has([data-slot=alert][data-variant=error]) > HW_AREA::after,
+HW_AREA:has([data-v2-item-type=error])::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background-image:HW_STORM;background-repeat:no-repeat;background-position:0 0;background-size:inherit;
+ animation:hw-storm 25s ease both;animation-play-state:var(--hw-play,paused)
 }
 HW_AREA{
  isolation:isolate;position:relative;
- background-image:HW_STILL!important;
- background-repeat:no-repeat!important;background-size:100% 100%!important;
- background-position:center!important;color-scheme:light;
+ background-image:HW_SEA!important;
+ background-repeat:no-repeat!important;
+ background-size:calc(round(up,100%,4px) + var(--hw-main,1px)) calc(round(up,100%,8px) + var(--hw-side,1px) + var(--hw-pane,0px))!important;
+ background-position:0 0!important;color-scheme:light;
  :root.dark &{color-scheme:dark}
  /* One paper surface behind the timeline. Keep the text and scroll geometry intact. */
  & > [data-assistant-citation-viewport]::before{
