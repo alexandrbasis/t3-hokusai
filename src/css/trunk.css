@@ -2,14 +2,15 @@
    canvas height the 880-unit trunk reaches the bottom of a tall window.
    The sidebar clips the left canopy, leaving the scale at the joint intact. */
 @supports (width:anchor-size(width)){
- [data-slot=sidebar-inset]:not([inert]) [data-chat-column-maximized-away=false] [data-chat-canvas][data-chat-workspace-drop-target]>[data-workspace-area=conversation]{
+ [data-slot=sidebar-inset]:not([inert]) [data-chat-column-maximized-away=false] [data-chat-canvas][data-chat-workspace-drop-target]>[data-workspace-area=conversation]:not([data-side-chat-pane] *){
   anchor-name:--hw-grove
  }
+ [data-slot=sidebar-gap]{anchor-name:--hw-sidebar}
  [data-slot=sidebar-wrapper][data-sidebar-state=expanded]:has([data-app-sidebar])::after{
   content:"";position:fixed;pointer-events:none;z-index:9;
-  position-anchor:--hw-grove;right:anchor(left,100vw);top:anchor(top,100vh);
+  position-anchor:--hw-grove;right:anchor(--hw-sidebar right,100vw);top:anchor(top,100vh);
   left:0;
-  height:calc(clamp(anchor-size(height,0px) * .41,anchor-size(width,0px) * .29,anchor-size(height,0px) * .32 * 360 / 224) * 880 / 360);
+  height:calc(clamp(anchor-size(height,0px) * .41,var(--hw-tree-width,anchor-size(width,0px)) * .29,anchor-size(height,0px) * .32 * 360 / 224) * 880 / 360);
   color-scheme:var(--hw-scheme);
   background:HW_TRUNK right top/auto 100% no-repeat;
   mask-image:linear-gradient(transparent,#000 12%,#000 58%,#000a)
@@ -19,4 +20,7 @@
   background-color:color-mix(in srgb,var(--hw-rice) 78%,transparent)!important
  }
  }
+}
+[data-slot=sidebar-wrapper]:has([data-side-chat-pane]:not([inert],[inert] *) [data-workspace-area=conversation]:not([inert] *)){
+ --hw-tree-width:calc(100vw - var(--hw-left,0px))
 }

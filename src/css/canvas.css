@@ -54,3 +54,16 @@ HW_AREA{
 }
 [data-thread-details-card]{--glass-opacity:96%;--glass-blur:12px;--glass-saturation:100%}
 [data-chat-header]{box-shadow:inset 0 -1px color-mix(in srgb,var(--hw-ink) 12%,transparent)}
+
+/* Both panes crop the same viewport-aligned image. The extra subheader in
+   the side pane must not shift the horizon or select the secondary clock. */
+[data-slot=sidebar-wrapper][data-sidebar-state=expanded]{--hw-left:var(--sidebar-width,0px)}
+[data-slot=sidebar-inset]:has([data-chat-column-maximized-away=false]:not([data-side-chat-pane] *,[inert] *)):has([data-side-chat-pane]:not([inert],[inert] *) HW_AREA:not([inert] *)){
+ --hw-top:var(--workspace-topbar-height,52px);
+ --hw-span:calc(100vw - var(--hw-left,0px));
+ & HW_AREA,& HW_AREA::after{
+  background-attachment:fixed!important;
+  background-position:var(--hw-left,0px) var(--hw-top)!important;
+  background-size:calc(round(up,var(--hw-span),4px) + max(var(--hw-main,1px),var(--hw-side,1px))) calc(round(up,100vh - var(--hw-top),8px) + var(--hw-side,1px))!important;
+ }
+}
