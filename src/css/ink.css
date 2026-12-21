@@ -39,6 +39,29 @@
   }
   &[viewBox="0 0 14 14"]{--hw-tile:100% 100%;width:1.53rem;height:1.53rem}
  }
+ /* T3 also renders masked SVGs without Lucide classes. Match the glyph
+    because Input and Needs you share a color, as do Woke and Working. */
+ [data-thread-item] span.font-medium{
+  &.text-indigo-600:has(>svg mask path[d^="M9.1 9a3"]){
+   color:var(--hw-gold);--hw-tile:66.667% 100%
+  }
+  &.text-info-foreground:has(>svg mask path[d^="M12 9.5V13"]){
+   color:var(--hw-mark);--hw-tile:0 33.333%
+  }
+  &:is(.text-indigo-600,.text-info-foreground)>svg:has(mask path:is([d^="M9.1 9a3"],[d^="M12 9.5V13"])){
+   color-scheme:var(--hw-scheme);
+   background:var(--hw-stamps) var(--hw-tile)/400% 400% no-repeat;
+   scale:1.15;
+   &>*{visibility:hidden}
+  }
+ }
+ /* Use the settle seal as a stencil so Done inherits T3's success green. */
+ [data-thread-item] span.font-medium.text-success-foreground>svg:is(:has(mask),.lucide-circle-check){
+  background:currentColor;
+  mask:var(--hw-stamps) 100% 33.333%/400% 400% no-repeat;
+  scale:1.15;
+  &>*{visibility:hidden}
+ }
  /* A returned thread and a future wake time both use AlarmClock in T3. */
  [data-thread-item]{
   & button:has(>.lucide-alarm-clock){color:var(--hw-gold);text-shadow:0 0 4px var(--hw-paper)}
