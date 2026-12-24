@@ -1,7 +1,6 @@
 // A single SVG clock runs the sea, sky and seasons. No script runs in the theme.
-export const modes = ['wave', 'spring', 'summer', 'autumn', 'winter'] as const
-export type Mode = (typeof modes)[number]
-const names = modes.slice(1)
+const names = ['spring', 'summer', 'autumn', 'winter'] as const
+type Season = (typeof names)[number]
 const all = (n: number, fn: (i: number) => string) =>
   Array.from({ length: n }, (_, i) => fn(i)).join('')
 const use = (id: string, x: number, y: number, r = 0, s = 1, c = '') =>
@@ -48,10 +47,8 @@ const crown = `<g id="tip">${Object.values(foliage)
   .join('')}</g><g id="crown">${sprays('tip')}</g>`
 const canopy = (contents: string) =>
   `<svg width="max(29%,41vh)" height="32%" viewBox="0 0 360 224" preserveAspectRatio="xMinYMin meet">${contents}</svg>`
-const bough = (id: string, shared = false) => {
-  const k = foliage[id as keyof typeof foliage]
-  const leaves =
-    id === 'winter' ? snowBranch : shared ? `<use href="#crown" style="--${k}:inline"/>` : sprays(k)
+const bough = (id: Season) => {
+  const leaves = id === 'winter' ? snowBranch : `<use href="#crown" style="--${foliage[id]}:inline"/>`
   return '<use href="#tree"/>' + leaves
 }
 
@@ -76,7 +73,7 @@ const falling = (maples: boolean) =>
   })
 const fill = (name: string, cls: string) =>
   `<rect class="${cls}" x="-340" y="-350" width="2300" height="1500" fill="url(#${name})"/>`
-function weather(id: string) {
+function weather(id: Season) {
   if (id === 'spring') return falling(false)
   if (id === 'autumn') return falling(true)
   if (id === 'summer')
@@ -96,7 +93,7 @@ const moods = {
   autumn: ['#65435e', '#e68d63', '#ffd582', '#f0bc7d', '#241c3c', '#65435c', '#a55642'],
   winter: ['#496988', '#b4cbd9', '#e7ebea', '#e7f1ef', '#101932', '#294663', '#637d91'],
 }
-const light = (id: string) => {
+const light = (id: Season) => {
   const [a, b, c, d, e, f, g] = moods[id]
   return `<linearGradient id="${id}Light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".29" stop-color="${b}"/><stop offset=".48" stop-color="${c}"/><stop offset=".72" stop-color="${d}"/></linearGradient><linearGradient id="${id}Dark" x2="0" y2="1"><stop stop-color="${e}"/><stop offset=".35" stop-color="${f}"/><stop offset=".7" stop-color="${g}"/></linearGradient>`
 }
@@ -107,18 +104,12 @@ const fade = `
 `
 // A common clock keeps weather, the branches and the sky in sync. Negative
 // delays can also be applied in test renders to sample any part of the cycle.
-export function art(base: string, mode: Mode) {
-  const list = mode === 'wave' ? names : [mode]
-  const show = (make: (id: string) => string) => list.map((n) => group(n, make(n))).join('')
-  let defs = list.map(light).join('') + weatherDefs
-  defs += twig
-  if (list.includes('summer')) defs += green
-  if (list.includes('spring')) defs += cherry
-  if (list.includes('autumn')) defs += maple
-  if (mode === 'wave') defs += crown
+export function art(base: string) {
+  const show = (make: (id: Season) => string) => names.map((n) => group(n, make(n))).join('')
+  const defs = names.map(light).join('') + weatherDefs + twig + green + cherry + maple + crown
   const css =
     weatherCss +
-    (mode === 'wave' ? fade : '') +
+    fade +
     `
  .daylight{opacity:.85}.nightlight{display:none}
  .summer .daylight{opacity:1}.spring .daylight{opacity:.64}
@@ -144,7 +135,7 @@ export function art(base: string, mode: Mode) {
     .replace('</style>', css + '</style>')
     .replace('</defs>', defs + '</defs>')
     .replace('</svg>', show(weather) + '</svg>')
-  return `${sea}${canopy(show((n) => bough(n, mode === 'wave')))}`
+  return `${sea}${canopy(show(bough))}`
     .replace(/>\s+</g, '><')
     .replace(/\n\s*/g, '')
 }

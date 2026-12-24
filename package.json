@@ -1,8 +1,8 @@
 {
   "name": "t3-hokusai",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "private": true,
-  "description": "Hokusai Wave and four seasonal themes for T3 Code",
+  "description": "Hokusai Wave for T3 Code with four animated seasons",
   "type": "module",
   "engines": {
     "node": ">=22.18"
