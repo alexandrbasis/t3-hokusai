@@ -15,16 +15,17 @@ const playing = (axis: 'width' | 'height', step: number) => {
 }
 
 // Chromium shares a given image URL across panes. Both paint the same clock
-// signals, but each shows its own instance. Hide the other with opacity so
-// switching views doesn't destroy its animations. On resume, give the SVG
+// signals, but each shows its own instance. Skip painting the hidden copy
+// without restarting its animations. Opacity also covers descendants that
+// set visibility:visible during season changes. On resume, give the SVG
 // timeline a tick to wake up before changing play state, or it counts idle time.
 const clocks = `
  *{animation-play-state:var(--play,paused)!important}
  .primary,.secondary{--play:paused}
  ${playing('width', 4)}{.primary{--play:running;transition:--play 20ms allow-discrete}}
  ${playing('height', 4)}{.secondary{--play:running;transition:--play 20ms allow-discrete}}
- .secondary{opacity:0}
- ${playing('height', 8)}{.primary{opacity:0}.secondary{opacity:1}}
+ .secondary{visibility:hidden;opacity:0}
+ ${playing('height', 8)}{.primary{visibility:hidden;opacity:0}.secondary{visibility:visible;opacity:1}}
 `
 
 export function playback(layers: string) {

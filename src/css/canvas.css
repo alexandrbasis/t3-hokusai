@@ -8,7 +8,7 @@
  HW_SIDE_RUNNING{--hw-side:3px}
  HW_RUNNING{
   --hw-rock:hw-bob;--hw-level:width .55s ease-out;--hw-focus:box-shadow .2s ease;--hw-lift:transform .2s;
-  --hw-play:running;
+  --hw-play:running;--hw-layer:opacity;
  }
 }
 [data-side-chat-pane]{--hw-pane:4px}
@@ -20,6 +20,9 @@ HW_AREA:has([data-v2-item-type=error])::after{
 }
 HW_AREA{
  isolation:isolate;position:relative;
+ /* Keep the moving image on its own layer during playback. A transform
+    here would break the fixed background shared across split panes. */
+ will-change:var(--hw-layer,auto);
  background-image:HW_SEA!important;
  background-repeat:no-repeat!important;
  background-size:calc(round(up,100%,4px) + var(--hw-main,1px)) calc(round(up,100%,8px) + var(--hw-side,1px) + var(--hw-pane,0px))!important;
